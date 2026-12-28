@@ -1,0 +1,22 @@
+services:
+  user-service:
+    build:
+      context: .
+      dockerfile: docker/user-service.Dockerfile
+    container_name: user-service
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./database:/app/database
+    restart: unless-stopped
+
+  document-service:
+    build:
+      context: .
+      dockerfile: docker/document-service.Dockerfile
+    container_name: document-service
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./database:/app/database
+    restart: unless-stopped
