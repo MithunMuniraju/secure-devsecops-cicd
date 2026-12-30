@@ -38,16 +38,16 @@ jobs:
       - name: Scan User Service Image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-        ignore-unfixed: trues
           image-ref: user-service:latest
           format: table
           exit-code: '1'
+          ignore-unfixed: true
           severity: CRITICAL,HIGH
 
       - name: Scan Document Service Image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-        ignore-unfixed: true
+          ignore-unfixed: true
           image-ref: document-service:latest
           format: table
           exit-code: '1'
