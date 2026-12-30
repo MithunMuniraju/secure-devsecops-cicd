@@ -36,7 +36,7 @@ jobs:
         run: docker build -f docker/document-service.Dockerfile -t document-service:latest .
 
       - name: Scan User Service Image with Trivy
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: user-service:latest
           format: table
@@ -44,7 +44,7 @@ jobs:
           severity: CRITICAL,HIGH
 
       - name: Scan Document Service Image with Trivy
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: document-service:latest
           format: table
