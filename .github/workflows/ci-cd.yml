@@ -1,4 +1,7 @@
 name: DevSecOps CI Pipeline
+permissions:
+  contents: read
+  packages: write
 
 on:
   push:
@@ -52,3 +55,22 @@ jobs:
           format: table
           exit-code: '1'
           severity: CRITICAL,HIGH
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push User Service Image
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          docker tag user-service:latest ghcr.io/$OWNER/user-service:latest
+          docker push ghcr.io/$OWNER/user-service:latest
+
+      - name: Push Document Service Image
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          docker tag document-service:latest ghcr.io/$OWNER/document-service:latest
+          docker push ghcr.io/$OWNER/document-service:latest
